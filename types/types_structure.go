@@ -24,11 +24,13 @@ type Structure struct {
 	UiIcon       string    `json:"ui_icon,omitempty" toml:"ui_icon"`
 	ProducedBy   string    `json:"produced_by,omitempty" toml:"produced_by"`
 	ContainedBy  string    `json:"contained_by,omitempty" toml:"contained_by"`
+	Contains     string    `json:"-" toml:"contains"` // descriptive only: the types this one holds
 	Parent       string    `json:"parent,omitempty" toml:"parent"`
 	Children     string    `json:"children,omitempty" toml:"children"`
 	CacheAs      string    `json:"cache_as,omitempty" toml:"cache_as"`
 	CacheBy      string    `json:"cache_by,omitempty" toml:"cache_by"`
 	CacheType    string    `json:"cache_type,omitempty" toml:"cache_type"`
+	StaleBefore  string    `json:"stale_before,omitempty" toml:"stale_before"`
 	StoreType    string    `json:"store_type,omitempty" toml:"store_type"`
 	DisableGo    bool      `json:"disable_go,omitempty" toml:"disable_go"`
 	DisableDocs  bool      `json:"disable_docs,omitempty" toml:"disable_docs"`

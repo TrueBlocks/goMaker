@@ -161,6 +161,9 @@ func (cb *CodeBase) Validate() error {
 	structureNames := make(map[string]bool, len(cb.Structures))
 	for _, st := range cb.Structures {
 		structureNames[st.Class] = true
+		if err := st.validateStaleRule(); err != nil {
+			return err
+		}
 		order := make(map[int]bool, 50)
 		for _, m := range st.Members {
 			if m.DocOrder > 0 {

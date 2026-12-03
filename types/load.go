@@ -8,7 +8,6 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/TrueBlocks/trueblocks-chifra/v6/pkg/config"
 	"github.com/TrueBlocks/trueblocks-chifra/v6/pkg/file"
 	"github.com/TrueBlocks/trueblocks-chifra/v6/pkg/logger"
 )
@@ -105,7 +104,7 @@ func (cb *CodeBase) LoadStructures(basePath string, callBack func(*Structure, *a
 		}
 
 		var f Tmp
-		err = config.ReadToml(path, &f)
+		err = readClassToml(path, &f)
 		if err != nil {
 			return err
 		}
@@ -487,7 +486,7 @@ func ReadTomlFiles(includeDisabled bool) ([]Structure, error) {
 		}
 
 		var f Tmp
-		err = config.ReadToml(path, &f)
+		err = readClassToml(path, &f)
 		if err != nil {
 			return fmt.Errorf("failed to parse TOML file %s: %w", path, err)
 		}
