@@ -16,7 +16,7 @@ gas                 , gas          ,           , sorts     ,           ,       1
 gasPrice            , gas          ,           , sorts     ,           ,       13, the number of wei per unit of gas the sender is willing to spend
 maxFeePerGas        , gas          ,           ,           ,           ,         , 
 maxPriorityFeePerGas, gas          ,           ,           ,           ,         ,
-maxFeePerBlobGas    , gas          ,           ,           , >6.5.0:gas,         ,
+maxFeePerBlobGas    , gas          ,           ,           , >6.7.9:gas,         ,
 input               , bytes        ,           ,           ,           ,       14, byte data either containing a message or funcational data for a smart contracts. See the --articulate
 isError             , bool         ,           , sorts     ,           ,       19, `true` if the transaction ended in error&#44; `false` otherwise
 hasToken            , bool         ,           , sorts     ,           ,       18, `true` if the transaction is token related&#44; `false` otherwise

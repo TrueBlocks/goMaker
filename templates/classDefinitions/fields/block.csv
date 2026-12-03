@@ -19,8 +19,8 @@ nonce            ,value         ,           ,removed    ,          ,         ,
 timestamp        ,timestamp     ,           ,           ,          ,       7 ,the Unix timestamp of the object
 date             ,datetime      ,           ,calc       ,          ,       8 ,the timestamp as a date
 baseFeePerGas    ,gas           ,           ,           ,2.5.8:wei ,      10 ,the base fee for this block
-blobGasUsed      ,gas           ,           ,omitempty  ,>6.5.0:gas,      11 ,the total amount of blob gas used by the transactions in this block (post Dencun)
-excessBlobGas    ,gas           ,           ,omitempty  ,>6.5.0:gas,      12 ,the running excess of blob gas above the target&#44; which sets the blob gas price (post Dencun)
+blobGasUsed      ,gas           ,           ,omitempty  ,>6.7.9:gas,      11 ,the total amount of blob gas used by the transactions in this block (post Dencun)
+excessBlobGas    ,gas           ,           ,omitempty  ,>6.7.9:gas,      12 ,the running excess of blob gas above the target&#44; which sets the blob gas price (post Dencun)
 transactions     ,[]Transaction ,           ,           ,          ,       9 ,a possibly empty array of transactions
 transactionsRoot ,hash          ,           ,removed    ,          ,         ,
 uncles           ,[]hash        ,           ,omitempty  ,          ,      13 ,a possibly empty array of uncle hashes

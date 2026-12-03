@@ -5,8 +5,8 @@ contractAddress   ,address ,           ,omitempty         ,             ,       
 cumulativeGasUsed ,gas     ,           ,omitempty         ,2.5.8:string ,         ,
 from              ,address ,           ,omitempty         ,             ,         ,
 gasUsed           ,gas     ,           ,                  ,             ,       4 ,the amount of gas actually used by the transaction
-blobGasUsed       ,gas     ,           ,omitempty         ,>6.5.0:gas   ,       5 ,the amount of blob gas used by the transaction (blob transactions only&#44; post Dencun)
-blobGasPrice      ,gas     ,           ,omitempty         ,>6.5.0:gas   ,       6 ,the price per unit of blob gas paid by the transaction (blob transactions only&#44; post Dencun)
+blobGasUsed       ,gas     ,           ,omitempty         ,>6.7.9:gas   ,       5 ,the amount of blob gas used by the transaction (blob transactions only&#44; post Dencun)
+blobGasPrice      ,gas     ,           ,omitempty         ,>6.7.9:gas   ,       6 ,the price per unit of blob gas paid by the transaction (blob transactions only&#44; post Dencun)
 effectiveGasPrice ,gas     ,           ,omitempty         ,             ,         ,
 isError           ,bool    ,           ,omitempty         ,             ,       7 ,
 logs              ,[]Log   ,           ,                  ,             ,       8 ,a possibly empty array of logs

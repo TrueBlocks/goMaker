@@ -37,7 +37,7 @@ correctAmountOut   , int256   ,           , omitempty     ,           ,       35
 correctEndBalOut   , int256   ,           , omitempty     ,           ,       36, for unreconciled transfers&#44; decrease in ending balance need to match running balance or block balance
 selfDestructOut    , int256   ,           , omitempty     ,           ,       37, the value of the self-destructed value out if the accountedFor address was self-destructed
 gasOut             , int256   ,           , omitempty     ,           ,       38, if the transaction's original sender is the accountedFor address&#44; the amount of gas expended
-blobGasOut         , int256   ,           , omitempty     , >6.5.0:int256,    39, if the transaction's original sender is the accountedFor address&#44; the amount spent on blob gas (post Dencun)
+blobGasOut         , int256   ,           , omitempty     , >6.7.9:int256,    39, if the transaction's original sender is the accountedFor address&#44; the amount spent on blob gas (post Dencun)
 prevBal            , int256   ,           , omitempty     ,           ,       40, the account balance for the given asset for the previous reconciliation
 begBalDiff         , int256   ,           , omitempty|calc,           ,       41, difference between expected beginning balance and balance at last reconciliation&#44; if non-zero&#44; the reconciliation failed
 endBalDiff         , int256   ,           , omitempty|calc,           ,       42, endBal - endBalCalc&#44; if non-zero&#44; the reconciliation failed
