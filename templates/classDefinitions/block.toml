@@ -7,4 +7,5 @@
     produced_by = "blocks"
     contains = "transaction, withdrawal"
     cache_type = "cacheable"
+    stale_before = "6.8.0:dencun"
     cache_by = "block"

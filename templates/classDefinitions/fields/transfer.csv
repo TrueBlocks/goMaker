@@ -18,6 +18,7 @@ selfDestructIn     , int256      ,           , omitempty     ,       16, the inc
 amountOut          , int256      ,           , omitempty     ,       17, the amount (in units of the asset) of regular outflow during this transaction
 internalOut        , int256      ,           , omitempty     ,       18, the value of any internal value transfers out of the holder account
 gasOut             , int256      ,           , omitempty     ,       19, if the transaction's original sender is the holder address&#44; the amount of gas expended
-selfDestructOut    , int256      ,           , omitempty     ,       20, the outgoing value of a self-destruct if sender is the holder address
-transaction        , *Transaction,           , omitempty|calc,       21, the transaction that triggered the transfer
-log                , *Log        ,           , omitempty|calc,       22, if a token transfer&#44; the log that triggered the transfer
+blobGasOut         , int256      ,           , omitempty     ,       20, if the transaction's original sender is the holder address&#44; the amount spent on blob gas (post Dencun)
+selfDestructOut    , int256      ,           , omitempty     ,       21, the outgoing value of a self-destruct if sender is the holder address
+transaction        , *Transaction,           , omitempty|calc,       22, the transaction that triggered the transfer
+log                , *Log        ,           , omitempty|calc,       23, if a token transfer&#44; the log that triggered the transfer

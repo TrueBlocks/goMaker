@@ -8,4 +8,5 @@
     produced_by = "transactions, export"
     contains = "receipt, statement, trace, function"
     cache_type = "cacheable"
+    stale_before = "6.8.0:dencun"
     cache_by = "tx"

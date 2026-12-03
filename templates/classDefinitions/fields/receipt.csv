@@ -5,11 +5,13 @@ contractAddress   ,address ,           ,omitempty         ,             ,       
 cumulativeGasUsed ,gas     ,           ,omitempty         ,2.5.8:string ,         ,
 from              ,address ,           ,omitempty         ,             ,         ,
 gasUsed           ,gas     ,           ,                  ,             ,       4 ,the amount of gas actually used by the transaction
+blobGasUsed       ,gas     ,           ,omitempty         ,>6.5.0:gas   ,       5 ,the amount of blob gas used by the transaction (blob transactions only&#44; post Dencun)
+blobGasPrice      ,gas     ,           ,omitempty         ,>6.5.0:gas   ,       6 ,the price per unit of blob gas paid by the transaction (blob transactions only&#44; post Dencun)
 effectiveGasPrice ,gas     ,           ,omitempty         ,             ,         ,
-isError           ,bool    ,           ,omitempty         ,             ,       5 ,
-logs              ,[]Log   ,           ,                  ,             ,       6 ,a possibly empty array of logs
+isError           ,bool    ,           ,omitempty         ,             ,       7 ,
+logs              ,[]Log   ,           ,                  ,             ,       8 ,a possibly empty array of logs
 logsBloom         ,string  ,           ,omitempty|removed ,             ,         ,
-status            ,value   ,           ,                  ,2.5.9:uint32 ,       7 ,`1` on transaction suceess&#44; `null` if tx precedes Byzantium&#44; `0` otherwise
+status            ,value   ,           ,                  ,2.5.9:uint32 ,       9 ,`1` on transaction suceess&#44; `null` if tx precedes Byzantium&#44; `0` otherwise
 to                ,address ,           ,omitempty         ,             ,         ,
-transactionHash   ,hash    ,           ,                  ,             ,       8 ,
-transactionIndex  ,txnum   ,           ,                  ,             ,       9 ,
+transactionHash   ,hash    ,           ,                  ,             ,      10 ,
+transactionIndex  ,txnum   ,           ,                  ,             ,      11 ,

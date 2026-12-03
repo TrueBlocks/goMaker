@@ -8,5 +8,6 @@
     produced_by = "receipts, export"
     contains = "log, function"
     cache_type = "cacheable"
+    stale_before = "6.8.0:dencun"
     cache_by = "block"
     cache_as = "group"
