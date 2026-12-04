@@ -65,7 +65,7 @@ num,folder,group,route,tool,longName,hotKey,def_val,attributes,handler,option_ty
 13430,apps,Accounts,export,acctExport,n12,,,,,note,,,,,,The --traces option requires your RPC to provide trace data. See the README for more information.,
 #
 14000,apps,Accounts,monitors,acctExport,,,,visible|docs,,command,,,Manage monitors,[flags] <address> [address...],default|caching|names|,Add&#44; remove&#44; clean&#44; and list address monitors.,one-of:job+decache
-14020,apps,Accounts,monitors,acctExport,addrs,,,visible|docs,4,positional,list<addr>,message,,,,one or more addresses (0x...) to process,excludes:list+count
+14020,apps,Accounts,monitors,acctExport,addrs,,,visible|docs,5,positional,list<addr>,message,,,,one or more addresses (0x...) to process,excludes:list+count
 14030,apps,Accounts,monitors,acctExport,delete,,,visible|docs|crud,,switch,<boolean>,,,,,delete a monitor&#44; but do not remove it,one-of:job
 14040,apps,Accounts,monitors,acctExport,undelete,,,visible|docs|crud,,switch,<boolean>,,,,,undelete a previously deleted monitor,one-of:job|excludes:delete+remove
 14050,apps,Accounts,monitors,acctExport,remove,,,visible|docs|crud,,switch,<boolean>,,,,,remove a previously deleted monitor,one-of:job
@@ -73,8 +73,12 @@ num,folder,group,route,tool,longName,hotKey,def_val,attributes,handler,option_ty
 14070,apps,Accounts,monitors,acctExport,list,l,,visible|docs,3,switch,<boolean>,monitor,,,,list monitors in the cache (--verbose for more detail),one-of:job
 14075,apps,Accounts,monitors,acctExport,count,U,,visible|docs,1,switch,<boolean>,count,,,,show the number of active monitors (included deleted but not removed monitors),one-of:job
 14065,apps,Accounts,monitors,acctExport,staged,S,,visible|docs,,switch,<boolean>,,,,,for --clean&#44; --list&#44; and --count options only&#44; include staged monitors,
+14080,apps,Accounts,monitors,acctExport,truncate,n,NOPOSN,visible|docs,4,flag,<blknum>,message,,,,remove appearances after this block and mark the monitor as scanned only to it,one-of:job
+14085,apps,Accounts,monitors,acctExport,all,a,,visible|docs,,switch,<boolean>,,,,,for --truncate only&#44; truncate every monitor rather than the given addresses,requires:truncate|excludes:addrs
+14090,apps,Accounts,monitors,acctExport,dry_run,d,,visible|docs,,switch,<boolean>,,,,,for --truncate only&#44; show what would be removed without changing anything,requires:truncate
 14140,apps,Accounts,monitors,acctExport,n1,,,,,note,,,,,,An `address` must be either an ENS name or start with '0x' and be forty-two characters long.,
 14150,apps,Accounts,monitors,acctExport,n2,,,,,note,,,,,,If no address is presented to the --clean command&#44; all existing monitors will be cleaned.,
+14160,apps,Accounts,monitors,acctExport,n3,,,,,note,,,,,,The --truncate option needs one or more addresses or --all. An address with no monitor is reported in the log and skipped.,
 #
 15000,tools,Accounts,names,ethNames,,,,visible|docs,,command,,,Manage names,[flags] <term> [term...],default|,Query addresses or names of well-known accounts.,
 15020,tools,Accounts,names,ethNames,terms,,,required|visible|docs,5,positional,list<string>,name,,,,a space separated list of one or more search terms,
