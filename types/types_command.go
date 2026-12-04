@@ -23,6 +23,7 @@ type Command struct {
 	Options      []Option     `json:"options,omitempty"`
 	ReturnType   string       `json:"return_type,omitempty"`
 	Attributes   string       `json:"attributes,omitempty"`
+	Relations    string       `json:"relations,omitempty"`
 	Capabilities string       `json:"capabilities,omitempty"`
 	Handlers     []Handler    `json:"handlers,omitempty"`
 	Usage        string       `json:"usage,omitempty"`

@@ -203,6 +203,12 @@ func (cb *CodeBase) Validate() error {
 		}
 	}
 
+	for i := range cb.Commands {
+		if err := cb.Commands[i].CheckRelations(); err != nil {
+			return err
+		}
+	}
+
 	for _, cmd := range cb.Commands {
 		for _, op := range cmd.Options {
 			stripped := op.Stripped()

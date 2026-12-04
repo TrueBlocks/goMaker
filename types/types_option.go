@@ -26,6 +26,7 @@ type Option struct {
 	Usage         string   `json:"usage,omitempty" csv:"usage"`
 	Capabilities  string   `json:"capabilities,omitempty" csv:"capabilities"`
 	Description   string   `json:"description,omitempty" csv:"description"`
+	Relations     string   `json:"relations,omitempty" csv:"relations"`
 	Enums         []string `json:"enums,omitempty"`
 	DefaultEnum   string   `json:"default_enum,omitempty"`
 	GoName        string   `json:"go_name"`
@@ -94,6 +95,7 @@ func readCmdOption(op *Option, data *any) (bool, error) {
 	op.Usage = strings.Trim(op.Usage, wss)
 	op.Capabilities = strings.Trim(op.Capabilities, wss)
 	op.Description = strings.Trim(op.Description, wss)
+	op.Relations = strings.Trim(op.Relations, wss)
 
 	op.Description = strings.ReplaceAll(op.Description, "&#44;", ",")
 	op.Description = strings.ReplaceAll(op.Description, "&#39;", "'")

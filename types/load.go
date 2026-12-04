@@ -309,6 +309,7 @@ func (cb *CodeBase) FinishLoad(unused string, baseTypes []Structure, options []O
 				ReturnType:   op.ReturnType,
 				Capabilities: op.Capabilities,
 				Attributes:   op.Attributes,
+				Relations:    op.Relations,
 				Usage:        op.Usage,
 				Folder:       op.Folder,
 				Summary:      op.Summary,
