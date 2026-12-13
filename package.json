@@ -4,10 +4,10 @@
   "description": "A development tool that aids in various aspects of building TrueBlocks by automatically generating help files, API interface specs, command line options parsers and test case files",
   "main": "main.go",
   "scripts": {
-    "build": "go build -ldflags \"-X 'main.compileTime=$(date -u '+%Y-%m-%d %H:%M:%S UTC')' \" -o /usr/local/bin/goMaker .",
-    "deploy": "yarn build && echo '✅ Installed to /usr/local/bin/goMaker' && which goMaker",
+    "build": "go build -ldflags \"-X 'main.compileTime=$(date -u '+%Y-%m-%d %H:%M:%S UTC')' \" -o ../../bin/goMaker .",
+    "deploy": "yarn build && echo '✅ Installed to ../../bin/goMaker'",
     "lint": "golangci-lint run && markdownlint README.md",
-    "clean": "rm -f /usr/local/bin/goMaker",
+    "clean": "rm -f ../../bin/goMaker",
     "test": "go test ./..."
   },
   "repository": {
