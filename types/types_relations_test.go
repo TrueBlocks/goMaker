@@ -39,10 +39,15 @@ func TestParseRelations(t *testing.T) {
 		t.Errorf("unexpected relations: %+v", rels)
 	}
 
+	rels, err = parseRelations("dry_run", "requires-any:tag+pin")
+	if err != nil || len(rels) != 1 || rels[0].Rule != "requires-any" || strings.Join(rels[0].Others, ",") != "tag,pin" {
+		t.Errorf("requires-any: unexpected relations %+v (%v)", rels, err)
+	}
+
 	bad := map[string]string{
 		"no colon":             "excludes",
 		"unknown rule":         "excluded:list",
-		"unbuilt rule":         "requires-any:list+count",
+		"unbuilt rule":         "together:list+count",
 		"empty name":           "excludes:list+",
 		"group from an option": "one-of:job+decache",
 	}

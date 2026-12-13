@@ -14,6 +14,7 @@ import (
 //	requires:a+b          this option is valid only if a and b are given
 //	excludes:a+b          this option may not be given with a or b
 //	required-unless:a+b   this option must be given unless a or b is given
+//	requires-any:a+b      this option is valid only if at least one of a or b is given
 //
 // On a command's own row, one-of:<group>+name+... brings global options (which have no rows of their
 // own) into the group. Rules may name the global options listed in relationGlobals. The crud options
@@ -22,13 +23,14 @@ import (
 // goMaker turns the rules into a checkRelations function in the command's validate.go; chifra checks
 // them in pkg/validate (CheckRelations), before the command's own validation.
 
-// relationRules lists the rules built so far. Others (exactly-one, requires-any, together) are
+// relationRules lists the rules built so far. Others (exactly-one, together) are
 // described in the design but refused here until a command needs them.
 var relationRules = map[string]bool{
 	"one-of":          true,
 	"requires":        true,
 	"excludes":        true,
 	"required-unless": true,
+	"requires-any":    true,
 }
 
 // relationGlobals maps the global options a rule may name to their field in the options struct.
@@ -43,7 +45,7 @@ var relationGlobals = map[string]string{
 
 // Relation is one rule read from the relations column.
 type Relation struct {
-	Rule   string   // one-of, requires, excludes, or required-unless
+	Rule   string   // one-of, requires, excludes, required-unless, or requires-any
 	Option string   // the option the rule is on, or "" for the command's own row
 	Group  string   // for one-of only
 	Others []string // the options the rule names
