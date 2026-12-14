@@ -1,0 +1,1 @@
+Shows, for each address that appears in the same transactions as the export address, how many times it appears. With `--verbose`, the counts are split by role: how the neighbor took part in those transactions (for example `from`, `to`, or `log_0_generator`).

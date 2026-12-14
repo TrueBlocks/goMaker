@@ -1,0 +1,7 @@
+[settings]
+    class = "NeighborCount"
+    doc_group = "01-Accounts"
+    doc_descr = "how often an address appears in the same transactions as the export address, and in what role (from chifra export --neighbors --summary)"
+    doc_route = "125-neighborCount"
+    attributes = ""
+    produced_by = "export"

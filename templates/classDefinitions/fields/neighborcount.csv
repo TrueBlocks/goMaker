@@ -1,0 +1,4 @@
+name    ,type    ,strDefault ,attributes ,docOrder ,description
+role    ,string  ,           ,           ,       1 ,how the neighbor took part in the transactions (with --verbose only)
+address ,address ,           ,           ,       2 ,the address of the neighbor
+count   ,uint64  ,           ,           ,       3 ,the number of times the neighbor appears with the export address (in this role&#44; if any)
