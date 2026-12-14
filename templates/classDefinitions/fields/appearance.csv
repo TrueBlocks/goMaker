@@ -6,3 +6,4 @@ traceIndex       ,uint32    ,           ,omitempty  ,       4 ,the zero-based in
 reason           ,string    ,           ,omitempty  ,       5 ,the location in the data where the appearance was found
 timestamp        ,timestamp ,           ,           ,       6 ,the timestamp for this appearance
 date             ,datetime  ,           ,calc       ,       7 ,the timestamp as a date
+neighborOf       ,address   ,           ,omitempty  ,       8 ,with --neighbors and several export addresses&#44; the export address this neighbor appeared with
