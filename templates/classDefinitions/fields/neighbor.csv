@@ -1,0 +1,9 @@
+name             ,type      ,strDefault ,attributes ,docOrder ,description
+address          ,address   ,           ,           ,       1 ,the address of the neighbor
+blockNumber      ,uint32    ,           ,           ,       2 ,the number of the block
+transactionIndex ,uint32    ,           ,           ,       3 ,the index of the transaction in the block
+traceIndex       ,uint32    ,           ,omitempty  ,       4 ,always empty: neighbors are found per transaction&#44; not per trace
+reason           ,string    ,           ,omitempty  ,       5 ,how the neighbor took part in the transaction (with --verbose only)
+timestamp        ,timestamp ,           ,           ,       6 ,the timestamp of the transaction (with --verbose only)
+date             ,datetime  ,           ,calc       ,       7 ,the timestamp as a date (with --verbose only)
+neighborOf       ,address   ,           ,omitempty  ,       8 ,with several export addresses&#44; the export address this neighbor appeared with

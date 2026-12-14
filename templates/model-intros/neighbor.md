@@ -1,0 +1,1 @@
+A neighbor is an address that appears in the same transaction as the export address. With `--verbose`, each row also shows the transaction's timestamp and how the neighbor took part in it (for example `from`, `to`, or `log_0_generator`).

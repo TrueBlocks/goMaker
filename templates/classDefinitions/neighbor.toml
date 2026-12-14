@@ -1,0 +1,7 @@
+[settings]
+    class = "Neighbor"
+    doc_group = "01-Accounts"
+    doc_descr = "an address that appears in the same transaction as the export address (from chifra export --neighbors)"
+    doc_route = "126-neighbor"
+    attributes = ""
+    produced_by = "export"
