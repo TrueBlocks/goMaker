@@ -10,7 +10,7 @@ import (
 
 func (c *Command) HasEnums() bool {
 	for _, op := range c.Options {
-		if op.IsEnum() {
+		if op.IsEnum() && !op.IsDeprecated() {
 			return true
 		}
 	}
@@ -25,6 +25,9 @@ func (c *Command) Enums1() string {
 
 	ret := ""
 	for _, op := range c.Options {
+		if op.IsDeprecated() {
+			continue
+		}
 		ret += op.Enum1()
 	}
 	return ret
@@ -38,6 +41,9 @@ func (c *Command) Enums2() string {
 
 	ret := ""
 	for _, op := range c.Options {
+		if op.IsDeprecated() {
+			continue
+		}
 		ret += op.Enum2()
 	}
 	return ret

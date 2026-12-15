@@ -15,6 +15,9 @@ func (cb *CodeBase) verifyValidators() {
 		path := filepath.Join(cwd, "chifra/internal/", cmd.Route, "validate.go")
 		if file.FileExists(path) {
 			for _, opts := range cmd.Options {
+				if opts.IsDeprecated() {
+					continue
+				}
 				if ok, wanted := ValidateEnums(path, opts.Enums); !ok {
 					logger.Fatal(fmt.Sprintf("Missing enum validator (%s) for %s", wanted, path))
 				}

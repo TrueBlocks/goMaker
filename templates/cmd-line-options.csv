@@ -45,7 +45,7 @@ num,folder,group,route,tool,longName,hotKey,def_val,attributes,handler,option_ty
 13215,apps,Accounts,export,acctExport,nfts,T,,visible|docs,,switch,<boolean>,,,,,for the --logs option only&#44; filter logs to show only nft transfers,
 13220,apps,Accounts,export,acctExport,reverted,V,,visible|docs,,switch,<boolean>,,,,,export only transactions that were reverted,
 13230,apps,Accounts,export,acctExport,asset,P,,visible|docs,,flag,list<addr>,,,,,export transfers&#44; balances&#44; or statements only for this asset,
-13240,apps,Accounts,export,acctExport,flow,f,,visible|docs,,flag,enum[in|out|zero],,,,,export transfers&#44; balances&#44; or statements with incoming&#44; outgoing&#44; or zero value,
+13240,apps,Accounts,export,acctExport,flow,f,,visible|docs|deprecated=,,flag,enum[in|out|zero],,,,,export transfers&#44; balances&#44; or statements with incoming&#44; outgoing&#44; or zero value,
 13250,apps,Accounts,export,acctExport,factory,y,,visible|docs,,switch,<boolean>,,,,,for --traces only&#44; report addresses created by (or self-destructed by) the given address(es),
 13260,apps,Accounts,export,acctExport,unripe,u,,visible|docs,,switch,<boolean>,,,,,export transactions labeled unripe (i.e. less than 28 blocks old),
 13280,apps,Accounts,export,acctExport,reversed,E,,visible|docs,,switch,<boolean>,,,,,produce results in reverse chronological order,
