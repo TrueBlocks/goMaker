@@ -52,7 +52,7 @@ num,folder,group,route,tool,longName,hotKey,def_val,attributes,handler,option_ty
 13290,apps,Accounts,export,acctExport,no_zero,z,,visible|docs,,switch,<boolean>,,,,,for the --count option only&#44; suppress the display of zero appearance accounts,
 13300,apps,Accounts,export,acctExport,first_block,F,,visible|docs,,flag,<blknum>,,,,,first block to process (inclusive),
 13310,apps,Accounts,export,acctExport,last_block,L,NOPOSN,visible|docs,,flag,<blknum>,,,,,last block to process (inclusive),
-13315,apps,Accounts,export,acctExport,accounting,C,,visible|docs,,switch,<boolean>,,,,,deprecated option&#44; you may simply remove it,
+13315,apps,Accounts,export,acctExport,accounting,C,,,,switch,<boolean>,,,,,deprecated&#44; use --statements instead,
 13320,apps,Accounts,export,acctExport,n1,,,,,note,,,,,,An `address` must be either an ENS name or start with '0x' and be forty-two characters long.,
 13330,apps,Accounts,export,acctExport,n2,,,,,note,,,,,,Articulating the export means turn the EVM's byte data into human-readable text (if possible).,
 13340,apps,Accounts,export,acctExport,n3,,,,,note,,,,,,For the --logs option&#44; you may optionally specify one or more --emitter&#44; one or more topics&#44; or both. Topics may be given with --topic or as bare values after the addresses; both are combined.,
@@ -66,6 +66,8 @@ num,folder,group,route,tool,longName,hotKey,def_val,attributes,handler,option_ty
 13410,apps,Accounts,export,acctExport,n10,,,,,note,,,,,,The --decache option will remove all cache items (blocks&#44; transactions&#44; traces&#44; etc.) for the given address(es).,
 13420,apps,Accounts,export,acctExport,n11,,,,,note,,,,,,The --withdrawals option is only available on certain chains. It is ignored otherwise.,
 13430,apps,Accounts,export,acctExport,n12,,,,,note,,,,,,The --traces option requires your RPC to provide trace data. See the README for more information.,
+13440,apps,Accounts,export,acctExport,n13,,,,,note,,,,,,The accounting options (--statements&#44; --transfers&#44; --assets) require one address and an archive node&#44; and may be combined with --traces but not with each other.,
+13450,apps,Accounts,export,acctExport,n14,,,,,note,,,,,,The accounting options do not support --first_record or --reversed. On chains other than mainnet&#44; spot prices are reported as 1.00.,
 #
 14000,apps,Accounts,monitors,acctExport,,,,visible|docs,,command,,,Manage monitors,[flags] <address> [address...],default|caching|names|,Add&#44; remove&#44; clean&#44; and list address monitors.,one-of:job+decache
 14020,apps,Accounts,monitors,acctExport,addrs,,,visible|docs,5,positional,list<addr>,message,,,,one or more addresses (0x...) to process,excludes:list+count
