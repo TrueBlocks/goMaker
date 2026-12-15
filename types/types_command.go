@@ -1162,23 +1162,54 @@ func (c *Command) HasFlagAliases() bool {
 	return false
 }
 
+// FlagAliasTarget returns the field name of the option named by the alias=<target> attribute
 func (op *Option) FlagAliasTarget() string {
-	return FirstUpper("diagnose")
+	for attr := range strings.SplitSeq(op.Attributes, "|") {
+		if target, ok := strings.CutPrefix(attr, "alias="); ok {
+			return FirstUpper(target)
+		}
+	}
+	return ""
 }
 
+// FlagAliases returns the code that folds each alias option into its target. A boolean alias
+// sets its target if the target is not already set. A list alias appends its values to the
+// target's list, skipping values already there, then empties itself.
 func (c *Command) FlagAliases() string {
+	var ret strings.Builder
 	for _, op := range c.Options {
-		if op.IsFlagAlias() {
-			tmplName := "flagAlias"
-			tmpl := `	if !opts.{{.FlagAliasTarget}} {
+		if !op.IsFlagAlias() {
+			continue
+		}
+		if op.FlagAliasTarget() == "" {
+			logger.Fatal("alias attribute without a target in " + c.Route + ": " + op.LongName)
+		}
+		tmplName := "flagAlias"
+		tmpl := `	if !opts.{{.FlagAliasTarget}} {
 		opts.{{.FlagAliasTarget}} = opts.{{firstUpper .LongName}} // alias
 		opts.{{firstUpper .LongName}} = false
 	}
 `
-			return op.executeTemplate(tmplName, tmpl)
+		if op.IsArray() {
+			tmplName = "flagAliasList"
+			tmpl = `	for _, v := range opts.{{firstUpper .LongName}} { // alias
+		found := false
+		for _, t := range opts.{{.FlagAliasTarget}} {
+			if t == v {
+				found = true
+				break
+			}
+		}
+		if !found {
+			opts.{{.FlagAliasTarget}} = append(opts.{{.FlagAliasTarget}}, v)
 		}
 	}
-	return ""
+	opts.{{firstUpper .LongName}} = nil
+`
+		}
+		ret.WriteString(op.executeTemplate(tmplName, tmpl))
+	}
+	return ret.String()
 }
 
 func (c *Command) HasCrud() bool {

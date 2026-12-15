@@ -46,6 +46,7 @@ with the following fields:
   - `required` - the option is required
   - `docs` - the option is documented (if present, `visible` must be `true`)
   - `config` - the option is a configuration file option (documented in the help file, not available on the command line)
+  - `alias=<target>` - the option is another name for the option `<target>` in the same command. After parsing (command line and API), a boolean alias sets `<target>` if it is not already set; a list alias (including a positional) appends its values to `<target>`'s list, skipping values already there, and is then emptied. Only `<target>` should be read after parsing.
 
 - `option_type` is one of the following:
   - `group` - the broad group the subcommand belongs to in the documentation
