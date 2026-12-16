@@ -14,11 +14,12 @@ minerNephewRewardIn, int256      ,           , omitempty     ,       12, the nep
 minerTxFeeIn       , int256      ,           , omitempty     ,       13, the transaction fee reward if the miner is the holder address
 minerUncleRewardIn , int256      ,           , omitempty     ,       14, the uncle reward if the miner who won the uncle block is the holder address
 prefundIn          , int256      ,           , omitempty     ,       15, at block zero (0) only&#44; the amount of genesis income for the holder address
-selfDestructIn     , int256      ,           , omitempty     ,       16, the incoming value of a self-destruct if recipient is the holder address
-amountOut          , int256      ,           , omitempty     ,       17, the amount (in units of the asset) of regular outflow during this transaction
-internalOut        , int256      ,           , omitempty     ,       18, the value of any internal value transfers out of the holder account
-gasOut             , int256      ,           , omitempty     ,       19, if the transaction's original sender is the holder address&#44; the amount of gas expended
-blobGasOut         , int256      ,           , omitempty     ,       20, if the transaction's original sender is the holder address&#44; the amount spent on blob gas (post Dencun)
-selfDestructOut    , int256      ,           , omitempty     ,       21, the outgoing value of a self-destruct if sender is the holder address
-transaction        , *Transaction,           , omitempty|calc,       22, the transaction that triggered the transfer
-log                , *Log        ,           , omitempty|calc,       23, if a token transfer&#44; the log that triggered the transfer
+withdrawalIn       , int256      ,           , omitempty     ,       16, the amount of staking withdrawals (post Shanghai) received by the holder address in this block
+selfDestructIn     , int256      ,           , omitempty     ,       17, the incoming value of a self-destruct if recipient is the holder address
+amountOut          , int256      ,           , omitempty     ,       18, the amount (in units of the asset) of regular outflow during this transaction
+internalOut        , int256      ,           , omitempty     ,       19, the value of any internal value transfers out of the holder account
+gasOut             , int256      ,           , omitempty     ,       20, if the transaction's original sender is the holder address&#44; the amount of gas expended
+blobGasOut         , int256      ,           , omitempty     ,       21, if the transaction's original sender is the holder address&#44; the amount spent on blob gas (post Dencun)
+selfDestructOut    , int256      ,           , omitempty     ,       22, the outgoing value of a self-destruct if sender is the holder address
+transaction        , *Transaction,           , omitempty|calc,       23, the transaction that triggered the transfer
+log                , *Log        ,           , omitempty|calc,       24, if a token transfer&#44; the log that triggered the transfer
