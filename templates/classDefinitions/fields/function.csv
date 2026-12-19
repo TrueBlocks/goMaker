@@ -9,3 +9,4 @@ encoding        ,string      ,           ,sorts           ,       4 ,the signatu
 message         ,string      ,           ,omitempty       ,         ,
 inputs          ,[]Parameter ,           ,                ,       5 ,the input parameters to the function&#44; if any
 outputs         ,[]Parameter ,           ,                ,       6 ,the output parameters to the function&#44; if any
+source          ,string      ,           ,calc|omitempty  ,       7 ,where the definition came from&#44; if not the known definitions; verified means the contract's own verified ABI
