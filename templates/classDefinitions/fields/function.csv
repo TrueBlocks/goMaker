@@ -10,3 +10,5 @@ message         ,string      ,           ,omitempty       ,         ,
 inputs          ,[]Parameter ,           ,                ,       5 ,the input parameters to the function&#44; if any
 outputs         ,[]Parameter ,           ,                ,       6 ,the output parameters to the function&#44; if any
 source          ,string      ,           ,calc|omitempty  ,       7 ,where the definition came from&#44; if not the known definitions: verified (the contract's own verified ABI)&#44; proxy (decoded through a proxy's implementation)&#44; verified-proxy (the implementation's verified ABI)&#44; or guess (a bare signature used because nothing else decoded it)
+extraBytes      ,string      ,           ,calc|omitempty  ,       8 ,bytes left at the end of the input (or a log's data) by a definition that fits only with them left over; shown as text if they read as text&#44; otherwise as hex (shortened in JSON unless --verbose); never decoded
+extraOutputBytes ,string     ,           ,calc|omitempty  ,       9 ,bytes left at the end of the output the same way&#44; shown the same way
