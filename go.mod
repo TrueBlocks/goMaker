@@ -4,7 +4,7 @@ module github.com/TrueBlocks/goMaker/v6
 go 1.26.12
 
 require (
-	github.com/TrueBlocks/trueblocks-chifra/v6 v6.9.0
+	github.com/TrueBlocks/trueblocks-chifra/v6 v6.9.1
 	github.com/gocarina/gocsv v0.0.0-20261219210347-8a613ccddcce
 	github.com/joho/godotenv v1.5.1
 	github.com/pelletier/go-toml/v2 v2.4.3
