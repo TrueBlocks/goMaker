@@ -1162,10 +1162,14 @@ func (c *Command) HasFlagAliases() bool {
 	return false
 }
 
-// FlagAliasTarget returns the field name of the option named by the alias=<target> attribute
+// FlagAliasTarget returns the field name of the option named by the alias=<target> attribute.
+// A shared option (such as decache) lives in the Globals struct, so its field is Globals.<Name>.
 func (op *Option) FlagAliasTarget() string {
 	for attr := range strings.SplitSeq(op.Attributes, "|") {
 		if target, ok := strings.CutPrefix(attr, "alias="); ok {
+			if field, isGlobal := relationGlobals[target]; isGlobal {
+				return field
+			}
 			return FirstUpper(target)
 		}
 	}
