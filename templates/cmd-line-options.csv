@@ -34,7 +34,7 @@ num,folder,group,route,tool,longName,hotKey,def_val,attributes,handler,option_ty
 13120,apps,Accounts,export,acctExport,balances,b,,visible|docs,7,switch,<boolean>,token,,,,traverse the transaction history and show each change in ETH balances,
 13130,apps,Accounts,export,acctExport,withdrawals,i,,visible|docs,4,switch,<boolean>,withdrawal,,,,export withdrawals for the given address,
 13140,apps,Accounts,export,acctExport,articulate,a,,visible|docs,,switch,<boolean>,,,,,articulate transactions&#44; traces&#44; logs&#44; and outputs,
-13145,apps,Accounts,export,acctExport,strict,,,,,switch,<boolean>,,,,,with --articulate&#44; decode with each contract's own verified ABI first&#44; falling back to known definitions,requires:articulate
+13145,apps,Accounts,export,acctExport,strict,,,visible|docs,,switch,<boolean>,,,,,with --articulate&#44; decode with each contract's own verified ABI first&#44; falling back to known definitions,requires:articulate
 13150,apps,Accounts,export,acctExport,cache_traces,R,,visible|docs,,switch,<boolean>,,,,,force the transaction's traces into the cache,
 13160,apps,Accounts,export,acctExport,count,U,,visible|docs,1,switch,<boolean>,count,,,,for --appearances mode only&#44; display only the count of records,
 13170,apps,Accounts,export,acctExport,first_record,c,,visible|docs,,flag,<uint64>,,,,,the first record to process,
@@ -135,7 +135,7 @@ num,folder,group,route,tool,longName,hotKey,def_val,attributes,handler,option_ty
 22100,tools,Chain Data,blocks,getBlocks,topic,B,,visible|docs,,flag,list<topic>,,,,,for the --logs option only&#44; filter logs to show only those with this topic(s),
 22110,tools,Chain Data,blocks,getBlocks,withdrawals,i,,visible|docs,3,switch,<boolean>,withdrawal,,,,export the withdrawals from the block as opposed to the block data,
 22120,tools,Chain Data,blocks,getBlocks,articulate,a,,visible|docs,,switch,<boolean>,,,,,for the --logs option only&#44; articulate the retrieved data if ABIs can be found,
-22125,tools,Chain Data,blocks,getBlocks,strict,,,,,switch,<boolean>,,,,,with --articulate&#44; decode with each contract's own verified ABI first&#44; falling back to known definitions,requires:articulate
+22125,tools,Chain Data,blocks,getBlocks,strict,,,visible|docs,,switch,<boolean>,,,,,with --articulate&#44; decode with each contract's own verified ABI first&#44; falling back to known definitions,requires:articulate
 22140,tools,Chain Data,blocks,getBlocks,count,U,,visible|docs,1,switch,<boolean>,blockCount,,,,display only the count of appearances for --addrs or --uniq,
 22150,tools,Chain Data,blocks,getBlocks,cache_txs,X,,visible|docs,,switch,<boolean>,,,,,force a write of the block's transactions to the cache (slow),
 22160,tools,Chain Data,blocks,getBlocks,cache_traces,R,,visible|docs,,switch,<boolean>,,,,,force a write of the block's traces to the cache (slower),
@@ -153,7 +153,7 @@ num,folder,group,route,tool,longName,hotKey,def_val,attributes,handler,option_ty
 23000,tools,Chain Data,transactions,getTrans,,,,visible|docs,,command,,,Get transactions,[flags] <tx_id> [tx_id...],default|caching|ether|names|,Retrieve one or more transactions from the chain or local cache.,
 23020,tools,Chain Data,transactions,getTrans,transactions,,,required|visible|docs,3,positional,list<tx_id>,transaction,,,,a space-separated list of one or more transaction identifiers,
 23030,tools,Chain Data,transactions,getTrans,articulate,a,,visible|docs,,switch,<boolean>,,,,,articulate the retrieved data if ABIs can be found,
-23035,tools,Chain Data,transactions,getTrans,strict,,,,,switch,<boolean>,,,,,with --articulate&#44; decode with each contract's own verified ABI first&#44; falling back to known definitions,requires:articulate
+23035,tools,Chain Data,transactions,getTrans,strict,,,visible|docs,,switch,<boolean>,,,,,with --articulate&#44; decode with each contract's own verified ABI first&#44; falling back to known definitions,requires:articulate
 23040,tools,Chain Data,transactions,getTrans,traces,t,,visible|docs,,switch,<boolean>,trace,,,,include the transaction's traces in the results,
 23050,tools,Chain Data,transactions,getTrans,uniq,u,,visible|docs,2,switch,<boolean>,appearance,,,,display a list of uniq addresses found in the transaction,
 23060,tools,Chain Data,transactions,getTrans,flow,f,,visible|docs,,flag,enum[from|to],,,,,for the uniq option only&#44; export only from or to (including trace from or to),
@@ -171,7 +171,7 @@ num,folder,group,route,tool,longName,hotKey,def_val,attributes,handler,option_ty
 24000,tools,Chain Data,receipts,getReceipts,,,,visible|docs,,command,,,Get receipts,[flags] <tx_id> [tx_id...],default|caching|,Retrieve receipts for the given transaction(s).,
 24020,tools,Chain Data,receipts,getReceipts,transactions,,,required|visible|docs,1,positional,list<tx_id>,receipt,,,,a space-separated list of one or more transaction identifiers,
 24030,tools,Chain Data,receipts,getReceipts,articulate,a,,visible|docs,,switch,<boolean>,,,,,articulate the retrieved data if ABIs can be found,
-24035,tools,Chain Data,receipts,getReceipts,strict,,,,,switch,<boolean>,,,,,with --articulate&#44; decode with each contract's own verified ABI first&#44; falling back to known definitions,requires:articulate
+24035,tools,Chain Data,receipts,getReceipts,strict,,,visible|docs,,switch,<boolean>,,,,,with --articulate&#44; decode with each contract's own verified ABI first&#44; falling back to known definitions,requires:articulate
 24040,tools,Chain Data,receipts,getReceipts,n1,,,,,note,,,,,,The `transactions` list may be one or more transaction hashes&#44; blockNumber.transactionID pairs&#44; or a blockHash.transactionID pairs.,
 24050,tools,Chain Data,receipts,getReceipts,n2,,,,,note,,,,,,This tool checks for valid input syntax&#44; but does not check that the transaction requested actually exists.,
 24060,tools,Chain Data,receipts,getReceipts,n3,,,,,note,,,,,,If the queried node does not store historical state&#44; the results for most older transactions are undefined.,
@@ -181,7 +181,7 @@ num,folder,group,route,tool,longName,hotKey,def_val,attributes,handler,option_ty
 25030,tools,Chain Data,logs,getLogs,emitter,m,,visible|docs,,flag,list<addr>,,,,,filter logs to show only those logs emitted by the given address(es),
 25040,tools,Chain Data,logs,getLogs,topic,B,,visible|docs,,flag,list<topic>,,,,,filter logs to show only those with this topic(s),
 25050,tools,Chain Data,logs,getLogs,articulate,a,,visible|docs,,switch,<boolean>,,,,,articulate the retrieved data if ABIs can be found,
-25055,tools,Chain Data,logs,getLogs,strict,,,,,switch,<boolean>,,,,,with --articulate&#44; decode with each contract's own verified ABI first&#44; falling back to known definitions,requires:articulate
+25055,tools,Chain Data,logs,getLogs,strict,,,visible|docs,,switch,<boolean>,,,,,with --articulate&#44; decode with each contract's own verified ABI first&#44; falling back to known definitions,requires:articulate
 25060,tools,Chain Data,logs,getLogs,n1,,,,,note,,,,,,The `transactions` list may be one or more transaction hashes&#44; blockNumber.transactionID pairs&#44; or a blockHash.transactionID pairs.,
 25070,tools,Chain Data,logs,getLogs,n2,,,,,note,,,,,,This tool checks for valid input syntax&#44; but does not check that the transaction requested actually exists.,
 25080,tools,Chain Data,logs,getLogs,n3,,,,,note,,,,,,If the queried node does not store historical state&#44; the results for most older transactions are undefined.,
@@ -190,7 +190,7 @@ num,folder,group,route,tool,longName,hotKey,def_val,attributes,handler,option_ty
 26000,tools,Chain Data,traces,getTraces,,,,visible|docs,,command,,,Get traces,[flags] <tx_id> [tx_id...],default|caching|ether|names|,Retrieve traces for the given transaction(s).,
 26020,tools,Chain Data,traces,getTraces,transactions,,,required|visible|docs,3,positional,list<tx_id>,trace,,,,a space-separated list of one or more transaction identifiers,
 26030,tools,Chain Data,traces,getTraces,articulate,a,,visible|docs,,switch,<boolean>,,,,,articulate the retrieved data if ABIs can be found,
-26035,tools,Chain Data,traces,getTraces,strict,,,,,switch,<boolean>,,,,,with --articulate&#44; decode with each contract's own verified ABI first&#44; falling back to known definitions,requires:articulate
+26035,tools,Chain Data,traces,getTraces,strict,,,visible|docs,,switch,<boolean>,,,,,with --articulate&#44; decode with each contract's own verified ABI first&#44; falling back to known definitions,requires:articulate
 26040,tools,Chain Data,traces,getTraces,filter,f,,visible|docs,2,flag,<string>,,,,,call the node's trace_filter routine with bang-separated filter,
 26050,tools,Chain Data,traces,getTraces,count,U,,visible|docs,1,switch,<boolean>,traceCount,,,,display only the number of traces for the transaction (fast),
 26055,tools,Chain Data,traces,getTraces,max_traces,,250,,,flag,<uint64>,,,,,a mainnet transaction in the fall 2016 DDoS window with more than this many traces is shown as one placeholder trace,
@@ -227,7 +227,7 @@ num,folder,group,route,tool,longName,hotKey,def_val,attributes,handler,option_ty
 32073,tools,Chain State,state,getState,send,s,,,2,switch,<boolean>,result,,,,writes a transaction to an address (see docs for more information),
 32087,tools,Chain State,state,getState,calldata,d,,visible|docs,,flag,<string>,,,,,for commands (--call or --send)&#44; provides the call data (in various forms) for the command (may be empty for --send),
 32080,tools,Chain State,state,getState,articulate,a,,visible|docs,,switch,<boolean>,,,,,for commands only&#44; articulate the retrieved data if ABIs can be found,
-32085,tools,Chain State,state,getState,strict,,,,,switch,<boolean>,,,,,with --articulate&#44; decode with each contract's own verified ABI first&#44; falling back to known definitions,requires:articulate
+32085,tools,Chain State,state,getState,strict,,,visible|docs,,switch,<boolean>,,,,,with --articulate&#44; decode with each contract's own verified ABI first&#44; falling back to known definitions,requires:articulate
 32090,tools,Chain State,state,getState,proxy_for,r,,visible|docs,,flag,<address>,,,,,for commands only&#44; redirects calls to this implementation,
 32100,tools,Chain State,state,getState,n1,,,,,note,,,,,,An `address` must be either an ENS name or start with '0x' and be forty-two characters long.,
 32110,tools,Chain State,state,getState,n2,,,,,note,,,,,,`Blocks` is a space-separated list of values&#44; a start-end range&#44; a `special`&#44; or any combination.,
@@ -366,7 +366,7 @@ num,folder,group,route,tool,longName,hotKey,def_val,attributes,handler,option_ty
 53040,tools,Other,slurp,ethslurp,parts,r,,visible|docs,,flag,list<enum[ext*|int|token|nfts|1155|miner|uncles|withdrawals|some|all]>,,,,,which types of transactions to request,
 53050,tools,Other,slurp,ethslurp,appearances,p,,visible|docs,2,switch,<boolean>,appearance,,,,show only the blocknumber.tx_id appearances of the exported transactions,
 53060,tools,Other,slurp,ethslurp,articulate,a,,visible|docs,,switch,<boolean>,,,,,articulate the retrieved data if ABIs can be found,
-53065,tools,Other,slurp,ethslurp,strict,,,,,switch,<boolean>,,,,,with --articulate&#44; decode with each contract's own verified ABI first&#44; falling back to known definitions,requires:articulate
+53065,tools,Other,slurp,ethslurp,strict,,,visible|docs,,switch,<boolean>,,,,,with --articulate&#44; decode with each contract's own verified ABI first&#44; falling back to known definitions,requires:articulate
 53070,tools,Other,slurp,ethslurp,source,S,etherscan,visible|docs,,flag,enum[etherscan*|covalent|alchemy],,,,,the source of the slurped data,
 53080,tools,Other,slurp,ethslurp,count,U,,visible|docs,1,switch,<boolean>,count,,,,for --appearances mode only&#44; display only the count of records,
 53090,tools,Other,slurp,ethslurp,page,g,,visible|docs,,flag,<uint64>,,,,,the page to retrieve (page number),
