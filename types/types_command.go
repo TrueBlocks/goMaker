@@ -251,24 +251,8 @@ var globals = []Option{
 	{LongName: "decache", HotKey: "D", OptionType: "switch", Description: "removes related items from the cache", DataType: "boolean"},
 	{LongName: "ether", HotKey: "H", OptionType: "switch", Description: "export values in ether", DataType: "boolean"},
 	{LongName: "fmt", HotKey: "x", OptionType: "flag", Description: "export format, one of [ txt | csv | json ]", DataType: "string"},
-	// Not available for API or Python SDK:
+	// Not available for the API:
 	// "append","file","names","noColor","noop","output","verbose","version","wei",
-}
-
-func (c *Command) PyGlobals() string {
-	ret := []string{}
-	caps := strings.ReplaceAll(strings.ReplaceAll(strings.ToLower(c.Capabilities)+"|", "default|", "verbose|fmt|version|noop|nocolor|chain|noheader|file|output|append|"), "caching|", "cache|decache|")
-	if c.Route == "names" {
-		caps = "create|update|delete|undelete|remove|" + caps
-	}
-	for _, glob := range globals {
-		if strings.Contains(caps, strings.ToLower(glob.LongName)+"|") {
-			tmplName := "pyglobals1"
-			tmpl := "    \"{{toCamel .LongName}}\": {\"hotkey\": \"{{.PyHotKey}}\", \"type\": \"{{.OptionType}}\"},"
-			ret = append(ret, glob.executeTemplate(tmplName, tmpl))
-		}
-	}
-	return strings.Join(ret, "\n")
 }
 
 func (c *Command) YamlGlobals() string {
@@ -279,7 +263,7 @@ func (c *Command) YamlGlobals() string {
 	}
 	for _, op := range globals {
 		if strings.Contains(caps, strings.ToLower(op.LongName)+"|") {
-			tmplName := "pyglobals2"
+			tmplName := "yamlglobals"
 			tmpl := `        - name: {{toCamel .LongName}}
           description: {{.Description}}
           required: false
@@ -301,18 +285,6 @@ func (c *Command) FirstPositional() string {
 		}
 	}
 	return ""
-}
-
-func (c *Command) PyOptions() string {
-	ret := []string{}
-	for _, op := range c.Options {
-		if !op.IsPositional() && !op.IsHidden() {
-			tmplName := "pyoption"
-			tmpl := "    \"{{toCamel .LongName}}\": {\"hotkey\": \"{{.PyHotKey}}\", \"type\": \"{{.OptionType}}\"},"
-			ret = append(ret, op.executeTemplate(tmplName, tmpl))
-		}
-	}
-	return strings.Join(ret, "\n")
 }
 
 // Tags found in sdk_go_route.go
@@ -849,154 +821,6 @@ func (c *Command) FuzzerInits() string {
 	ret = append(ret, notFuzzed...)
 
 	return strings.Join(ret, "\n") + "\n"
-}
-
-func (op *Option) CmdTsType() string {
-	if op.IsEnum() && op.IsArray() {
-		return "string"
-	} else if op.IsEnum() {
-		ret := []string{}
-		for _, enum := range op.Enums {
-			ret = append(ret, "'"+enum+"'")
-		}
-		return strings.Join(ret, " | ")
-	} else {
-		return op.Stripped()
-	}
-}
-
-func (op *Option) TsOption() string {
-	if op.IsHidden() {
-		return ""
-	}
-	opp := *op
-	tmplName := "tsOption"
-	tmpl := `    {{toCamel .LongName}}{{if not .IsRequired}}?{{end}}: {{.CmdTsType}}{{if .IsArray}}[]{{end}},`
-	return opp.executeTemplate(tmplName, tmpl)
-}
-
-func (c *Command) TsOptions2() string {
-	ret := c.TsOptions()
-	return strings.ReplaceAll(ret, ",", ";")
-}
-
-func (c *Command) TsOptions() string {
-	ret := []string{}
-	for _, op := range c.Options {
-		v := op.TsOption()
-		if len(v) > 0 {
-			ret = append(ret, v)
-		}
-	}
-
-	if c.Route == "names" {
-		ret = append(ret, "    create?: boolean,")
-		ret = append(ret, "    update?: boolean,")
-		ret = append(ret, "    delete?: boolean,")
-		ret = append(ret, "    undelete?: boolean,")
-		ret = append(ret, "    remove?: boolean,")
-	}
-
-	_, capArray := c.CapsMapAndArray()
-	for _, cap := range capArray {
-		if len(cap) > 0 {
-			switch cap {
-			case "default":
-				ret = append(ret, "    fmt?: string,")
-				ret = append(ret, "    chain: string,")
-				ret = append(ret, "    noHeader?: boolean,")
-			case "caching":
-				ret = append(ret, "    cache?: boolean,")
-				ret = append(ret, "    decache?: boolean,")
-			case "chain":
-				ret = append(ret, "    chain: string,")
-			case "ether":
-				ret = append(ret, "    "+cap+"?: boolean,")
-			case "names", "noColor", "noop", "verbose", "version":
-				// do nothing
-			default:
-				logger.Fatal("Should not happen: " + cap)
-			}
-		}
-	}
-
-	return strings.Join(ret, "\n")
-}
-
-func (op *Option) TsEnumTypes() []string {
-	ret := []string{}
-	for _, e := range op.Enums {
-		opp := *op
-		opp.GoName = e
-		retType := opp.ModeType()
-		retType = strings.ReplaceAll(retType, "base.Address", "address")
-		retType = strings.ReplaceAll(retType, "base.", "")
-		retType = strings.ReplaceAll(retType, "types.", "")
-		ret = append(ret, retType+"[]")
-	}
-	return ret
-}
-
-func (c *Command) TsReturns() string {
-	present := map[string]bool{}
-	ret := []string{}
-	for _, op := range c.Options {
-		if len(op.ReturnType) > 0 {
-			retType := op.SdkCoreType() + "[]"
-			retType = strings.ReplaceAll(retType, "base.Address", "address")
-			retType = strings.ReplaceAll(retType, "base.", "")
-			retType = strings.ReplaceAll(retType, "types.", "")
-			if !present[retType] {
-				if op.LongName == "mode" {
-					ret = append(ret, op.TsEnumTypes()...)
-				} else {
-					ret = append(ret, retType)
-				}
-			}
-			present[retType] = true
-		}
-	}
-	sort.Strings(ret)
-	return strings.Join(ret, " | ")
-}
-
-func (c *Command) TsTypes() string {
-	m := map[string]bool{}
-	m["string"] = true
-	m["boolean"] = true
-
-	returns := c.TsReturns()
-	returns = strings.ReplaceAll(returns, "[]", "")
-	returns = strings.ReplaceAll(returns, " |", ",")
-	ret := strings.Split(returns, ",")
-	for i := 0; i < len(ret); i++ {
-		ret[i] = strings.TrimSpace(ret[i])
-		if ret[i] == "boolean" || ret[i] == "string" {
-			fmt.Println("SHIT")
-		}
-		m[ret[i]] = true
-	}
-
-	options := strings.ReplaceAll(c.TsOptions(), "\n", "")
-	lines := strings.Split(options, ",")
-	for _, line := range lines {
-		parts := strings.Split(line, ":")
-		if len(parts) > 1 && len(parts[1]) > 0 {
-			parts[1] = strings.TrimSpace(strings.ReplaceAll(parts[1], "[]", ""))
-			if !m[parts[1]] && !strings.Contains(parts[1], "'") {
-				if strings.Contains(parts[1], "string") || strings.Contains(parts[1], "boolean") {
-					fmt.Println("Here", parts[1])
-				}
-				ret = append(ret, parts[1])
-			}
-			m[parts[1]] = true
-		}
-	}
-	sort.Slice(ret, func(i, j int) bool {
-		return Lower(ret[i]) < Lower(ret[j])
-	})
-
-	return "{ " + strings.Join(ret, ", ") + " }"
 }
 
 func (c *Command) HandlerCode() string {

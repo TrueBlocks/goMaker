@@ -41,8 +41,6 @@ func shouldProcess(source, subPath, tag string) (bool, error) {
 
 	isSdk := strings.Contains(source, "sdk_")
 	isExample := strings.Contains(source, "examples_")
-	isPython := strings.Contains(source, "python")
-	isTypeScript := strings.Contains(source, "typescript")
 	isFuzzer := strings.Contains(source, "sdkFuzzer")
 	switch tag {
 	case "daemon":
@@ -55,7 +53,7 @@ func shouldProcess(source, subPath, tag string) (bool, error) {
 		}
 		fallthrough
 	case "explore":
-		if isSdk && (isPython || isTypeScript || isFuzzer) || isExample {
+		if isSdk && isFuzzer || isExample {
 			return false, nil
 		}
 	}

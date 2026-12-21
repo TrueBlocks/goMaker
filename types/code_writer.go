@@ -315,10 +315,9 @@ func hasPrettier() bool {
 func getPrettierPath() string {
 	// Search for prettier in common locations
 	searchPaths := []string{
-		"./node_modules/.bin/prettier",                // Local install in current directory
-		"./sdk/typescript/node_modules/.bin/prettier", // TrueBlocks SDK location
-		"./frontend/node_modules/.bin/prettier",       // Common frontend directory
-		"./web/node_modules/.bin/prettier",            // Common web directory
+		"./node_modules/.bin/prettier",          // Local install in current directory
+		"./frontend/node_modules/.bin/prettier", // Common frontend directory
+		"./web/node_modules/.bin/prettier",      // Common web directory
 	}
 
 	for _, path := range searchPaths {
@@ -343,10 +342,9 @@ func getPrettierPath() string {
 func getPluginPath() string {
 	// Search for the sort-imports plugin in common locations
 	searchPaths := []string{
-		"./node_modules/@trivago/prettier-plugin-sort-imports/lib/src/index.js",                // Local install in current directory
-		"./sdk/typescript/node_modules/@trivago/prettier-plugin-sort-imports/lib/src/index.js", // TrueBlocks SDK location
-		"./frontend/node_modules/@trivago/prettier-plugin-sort-imports/lib/src/index.js",       // Common frontend directory
-		"./web/node_modules/@trivago/prettier-plugin-sort-imports/lib/src/index.js",            // Common web directory
+		"./node_modules/@trivago/prettier-plugin-sort-imports/lib/src/index.js",          // Local install in current directory
+		"./frontend/node_modules/@trivago/prettier-plugin-sort-imports/lib/src/index.js", // Common frontend directory
+		"./web/node_modules/@trivago/prettier-plugin-sort-imports/lib/src/index.js",      // Common web directory
 	}
 
 	for _, path := range searchPaths {

@@ -551,18 +551,6 @@ func (m *Member) BaseType() string {
 	return t
 }
 
-func (m *Member) MemTsType() string {
-	val := "  " + m.Name
-	if !m.IsRequired() {
-		val += "?"
-	}
-	val += ": " + m.BaseType()
-	if m.IsArray {
-		val += "[]"
-	}
-	return val + ";"
-}
-
 func (m *Member) UiType() string {
 	mm := map[string]string{
 		"string": "text",

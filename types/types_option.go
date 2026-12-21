@@ -215,13 +215,6 @@ func (op *Option) JsonTag() string {
 	return "`json:\"" + CamelCase(op.LongName) + ",omitempty\"`"
 }
 
-func (op *Option) PyHotKey() string {
-	if len(op.HotKey) == 0 {
-		return ""
-	}
-	return "-" + op.HotKey
-}
-
 func (op *Option) CmdDefault() string {
 	ret := op.Default()
 	ret = strings.ReplaceAll(ret, "base.NOPOSN", "0")
