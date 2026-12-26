@@ -18,12 +18,12 @@ maxFeePerGas        , gas          ,           ,           ,           ,        
 maxPriorityFeePerGas, gas          ,           ,           ,           ,         ,
 maxFeePerBlobGas    , gas          ,           ,           , >6.7.9:gas,         ,
 input               , bytes        ,           ,           ,           ,       14, byte data either containing a message or funcational data for a smart contracts. See the --articulate
-isError             , bool         ,           , sorts     ,           ,       19, `true` if the transaction ended in error&#44; `false` otherwise
-hasToken            , bool         ,           , sorts     ,           ,       18, `true` if the transaction is token related&#44; `false` otherwise
+isError             , bool         ,           , sorts     ,           ,       18, `true` if the transaction ended in error&#44; `false` otherwise
+hasToken            , bool         ,           , removed   , 6.9.2:bool,         , `true` if the transaction is token related&#44; `false` otherwise
 receipt             , *Receipt     ,           ,           ,           ,       15, 
 traces              , []Trace      ,           ,           ,           ,         , 
 articulatedTx       , *Function    ,           ,           ,           ,       17, 
-compressedTx        , string       ,           , calc      ,           ,       20, truncated&#44; more readable version of the articulation
+compressedTx        , string       ,           , calc      ,           ,       19, truncated&#44; more readable version of the articulation
 statements          , []Statement  ,           , calc      ,           ,       16, array of reconciliation statements
 gasUsed             , gas          ,           , sorts     ,           ,         , 
 type                , string       ,           , sorts     ,           ,         , 

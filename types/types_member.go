@@ -313,9 +313,8 @@ func (m *Member) MarshalCode() string {
 
 // UnmarshalCode writes the reader code for caching this item
 func (m *Member) UnmarshalCode() string {
-	wasRemoved := m.HasUpgrade() && m.IsCalc()
-	if (!wasRemoved && m.IsCalc()) ||
-		m.IsRemoved() ||
+	wasRemoved := m.HasUpgrade() && (m.IsCalc() || m.IsRemoved())
+	if (!wasRemoved && (m.IsCalc() || m.IsRemoved())) ||
 		(m.Container() == "Transaction" && m.GoName() == "Traces") {
 		return ""
 	}
