@@ -11,3 +11,4 @@ isContract ,bool    ,           ,omitempty|sorts ,      10 ,`true` if the addres
 isErc20    ,bool    ,           ,omitempty|sorts ,      11 ,`true` if the address is an ERC20&#44; `false` otherwise
 isErc721   ,bool    ,           ,omitempty|sorts ,      12 ,`true` if the address is an ERC720&#44; `false` otherwise
 deleted    ,bool    ,           ,omitempty|sorts ,       7 ,`true` if deleted&#44; `false` otherwise
+notes      ,string  ,           ,omitempty|sorts ,      13 ,facts about the address&#44; such as its history (for example self-destructed&#44; 7702)&#44; separated by commas
