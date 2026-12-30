@@ -156,17 +156,8 @@ func (c *Command) Clean() {
 
 	for index, op := range cleaned {
 		if op.IsDeprecated() {
-			parts := strings.Split(op.Attributes, "=")
-			msg := "deprecated, use "
-			if !strings.Contains(parts[1], "chifra") {
-				msg += "--"
-			}
-			msg += parts[1] + " instead"
-			if len(parts[1]) == 0 {
-				msg = "deprecated, there is no replacement"
-			}
-			cleaned[index].Description = msg
-			c.Notes = append(c.Notes, "The --"+op.LongName+" option is "+msg+".")
+			cleaned[index].Description = op.deprecatedWhat()
+			c.Notes = append(c.Notes, op.DeprecationMsg())
 		}
 	}
 
@@ -860,7 +851,9 @@ func (c *Command) Deprecated() string {
 	for _, op := range c.Options {
 		if op.IsDeprecated() {
 			tmplName := "deprecated"
-			tmpl := `	_ = [ROUTE]Cmd.Flags().MarkDeprecated("{{.LongName}}", "The --{{.LongName}} option has been deprecated.")`
+			// Hidden, not cobra's MarkDeprecated: the warning comes from finishParse, so the command
+			// line, the api and the sdk all print the same one.
+			tmpl := `	_ = [ROUTE]Cmd.Flags().MarkHidden("{{.LongName}}")`
 			val := op.executeTemplate(tmplName, tmpl)
 			val = strings.ReplaceAll(val, "[ROUTE]", op.Route)
 			ret = append(ret, val)
@@ -926,6 +919,9 @@ func (op *Option) DeprecatorIsDefault() string {
 	if dep.IsArray() {
 		return "len(opts." + dep.GoName + ") == 0"
 	}
+	if dep.IsBool() {
+		return "!opts." + dep.GoName
+	}
 	return "opts." + dep.GoName + " == \"" + dep.DefVal + "\""
 }
 
@@ -936,7 +932,18 @@ func (op *Option) DeprecatedNotDefault() string {
 	if op.IsBool() {
 		return "opts." + op.GoName
 	}
-	return "opts." + op.GoName + " != \"" + op.DefVal + "\""
+	if op.IsStringLike() {
+		return "opts." + op.GoName + " != \"" + op.DefVal + "\""
+	}
+	return "opts." + op.GoName + " != " + op.numericDefault()
+}
+
+// numericDefault is a number option's default as Go source (0 when the CSV gives none).
+func (op *Option) numericDefault() string {
+	if len(op.DefVal) == 0 {
+		return "0"
+	}
+	return op.DefVal
 }
 
 func (op *Option) Clear() string {
@@ -944,35 +951,65 @@ func (op *Option) Clear() string {
 		return "[]string{}"
 	} else if op.IsBool() {
 		return "false"
+	} else if op.IsStringLike() {
+		return "\"\""
 	}
-	return "\"\""
+	return op.numericDefault()
 }
 
+// deprecatedWhat says what replaces a deprecated option, if anything.
+func (op *Option) deprecatedWhat() string {
+	parts := strings.Split(op.Attributes, "=")
+	if len(parts) < 2 || len(parts[1]) == 0 {
+		return "deprecated, there is no replacement"
+	}
+	if strings.Contains(parts[1], "chifra") {
+		return "deprecated, use " + parts[1] + " instead"
+	}
+	return "deprecated, use --" + parts[1] + " instead"
+}
+
+// DeprecationMsg is the one message a deprecated option gives: in the help notes, and as the
+// warning every mode (command line, api, sdk) prints when the option is used.
+func (op *Option) DeprecationMsg() string {
+	return "The --" + op.LongName + " option is " + op.deprecatedWhat() + "."
+}
+
+// DeprecatedTransfer for tag {{.DeprecatedTransfer}}. A deprecated option is still accepted in
+// this release, in every mode: using it prints its warning, and if it has a replacement its value
+// moves there (unless the replacement was given too). An option with no replacement keeps its value.
 func (c *Command) DeprecatedTransfer() string {
 	ret := []string{}
 	for _, op := range c.Options {
-		if op.IsDeprecated() {
-			if op.FindDeprecator() != nil {
-				tmplName := "deprecatedTransfer"
-				tmpl := `	// Deprecated...
-	if {{.DeprecatedNotDefault}} && {{.DeprecatorIsDefault}} {
-		logger.Warn("The --{{.LongName}} flag is deprecated. Please use {{.DeprecatorRep}} instead.")
-		opts.{{firstUpper .Deprecator}} = opts.{{.GoName}}
+		if !op.IsDeprecated() {
+			continue
+		}
+		tmplName := "deprecatedWarn"
+		tmpl := `	if {{.DeprecatedNotDefault}} {
+		logger.Warn("{{.DeprecationMsg}}")
+	}
+`
+		if dep := op.FindDeprecator(); dep != nil {
+			if strings.Contains(dep.LongName, "chifra") {
+				tmplName = "deprecatedTransfer2"
+				tmpl = `	if {{.DeprecatedNotDefault}} {
+		logger.Warn("{{.DeprecationMsg}}")
 		opts.{{.GoName}} = {{.Clear}}
 	}
 `
-				if strings.Contains(op.Deprecator(), "chifra") {
-					tmplName = "deprecatedTransfer2"
-					tmpl = `	// Deprecated...
-	if {{.DeprecatedNotDefault}} {
-		logger.Warn("The --{{.LongName}} flag is deprecated. Please use {{.DeprecatorRep}} instead.")
+			} else {
+				tmplName = "deprecatedTransfer"
+				tmpl = `	if {{.DeprecatedNotDefault}} {
+		logger.Warn("{{.DeprecationMsg}}")
+		if {{.DeprecatorIsDefault}} {
+			opts.{{firstUpper .Deprecator}} = opts.{{.GoName}}
+		}
 		opts.{{.GoName}} = {{.Clear}}
 	}
 `
-				}
-				ret = append(ret, op.executeTemplate(tmplName, tmpl))
 			}
 		}
+		ret = append(ret, op.executeTemplate(tmplName, tmpl))
 	}
 	return strings.Join(ret, "\n") + "\n"
 }

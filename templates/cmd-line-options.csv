@@ -54,7 +54,7 @@ num,folder,group,route,tool,longName,hotKey,def_val,attributes,handler,option_ty
 13290,apps,Accounts,export,acctExport,no_zero,z,,visible|docs,,switch,<boolean>,,,,,for the --count option only&#44; suppress the display of zero appearance accounts,
 13300,apps,Accounts,export,acctExport,first_block,F,,visible|docs,,flag,<blknum>,,,,,first block to process (inclusive),
 13310,apps,Accounts,export,acctExport,last_block,L,NOPOSN,visible|docs,,flag,<blknum>,,,,,last block to process (inclusive),
-13315,apps,Accounts,export,acctExport,accounting,C,,,,switch,<boolean>,,,,,deprecated&#44; use --statements instead,
+13315,apps,Accounts,export,acctExport,accounting,C,,deprecated=statements,,switch,<boolean>,,,,,export only statements,
 13320,apps,Accounts,export,acctExport,n1,,,,,note,,,,,,An `address` must be either an ENS name or start with '0x' and be forty-two characters long.,
 13330,apps,Accounts,export,acctExport,n2,,,,,note,,,,,,Articulating the export means turn the EVM's byte data into human-readable text (if possible).,
 13340,apps,Accounts,export,acctExport,n3,,,,,note,,,,,,For the --logs option&#44; you may optionally specify one or more --emitter&#44; one or more topics&#44; or both. Topics may be given with --topic or as bare values after the addresses; both are combined.,

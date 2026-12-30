@@ -690,7 +690,7 @@ func (op *Option) SdkIsPublic() bool {
 	if op.IsConfig() {
 		return false
 	}
-	return (len(op.ReturnType) == 0 || (op.IsPositional() && !op.IsMode())) && !op.IsDeprecated()
+	return len(op.ReturnType) == 0 || (op.IsPositional() && !op.IsMode())
 }
 
 func (op *Option) IsMode() bool {
