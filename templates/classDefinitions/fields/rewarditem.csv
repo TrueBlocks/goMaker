@@ -1,0 +1,4 @@
+name    ,type    ,strDefault ,attributes ,docOrder ,description
+address ,address ,           ,           ,       1 ,the address paid
+kind    ,uint64  ,           ,           ,       2 ,what the payment is for: 0 base reward&#44; 1 nephew reward&#44; 2 fee&#44; 3 uncle reward
+amount  ,wei     ,           ,           ,       3 ,the amount paid in wei

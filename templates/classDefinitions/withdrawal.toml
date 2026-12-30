@@ -6,6 +6,4 @@
     doc_route = "209-withdrawal"
     attributes = ""
     produced_by = "blocks, export"
-    cache_type = "cacheable"
-    cache_by = "block"
-    cache_as = "group"
+    cache_type = "marshal_only"

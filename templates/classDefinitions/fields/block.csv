@@ -25,3 +25,4 @@ transactions     ,[]Transaction ,           ,           ,          ,       9 ,a 
 transactionsRoot ,hash          ,           ,removed    ,          ,         ,
 uncles           ,[]hash        ,           ,omitempty  ,          ,      13 ,a possibly empty array of uncle hashes
 withdrawals      ,[]Withdrawal  ,           ,omitempty  ,          ,      14 ,a possibly empty array of withdrawals (post Shanghai)
+rewards          ,[]RewardItem  ,           ,omitempty  ,>6.9.4:[]RewardItem ,      15 ,the rewards paid in this block (kept in the cache; not shown)

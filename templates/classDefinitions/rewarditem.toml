@@ -1,0 +1,9 @@
+[settings]
+    class = "RewardItem"
+    contained_by = "block"
+    doc_group = "02-Chain Data"
+    doc_descr = "one reward paid in a block (base, nephew, fee or uncle), kept in the cached block"
+    doc_route = "250-rewardItem"
+    attributes = ""
+    produced_by = "blocks"
+    cache_type = "marshal_only"

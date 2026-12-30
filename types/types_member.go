@@ -97,6 +97,12 @@ func (m *Member) IsNoTable() bool {
 	return strings.Contains(m.Attributes, "noTable")
 }
 
+// IsNoCache is true for a field that is never written to or read from the cache. It stays a
+// normal struct field (shown in output); the type's FinishUnmarshal fills it after a read.
+func (m *Member) IsNoCache() bool {
+	return strings.Contains(m.Attributes, "nocache")
+}
+
 func (m *Member) HasUpgrade() bool {
 	return len(m.Upgrades) > 0
 }
@@ -225,6 +231,7 @@ func (m *Member) NeedsPtr() bool {
 func (m *Member) MarshalCode() string {
 	if m.IsCalc() ||
 		m.IsRemoved() ||
+		m.IsNoCache() ||
 		(m.Container() == "Transaction" && m.GoName() == "Traces") {
 		return ""
 	}
@@ -315,6 +322,7 @@ func (m *Member) MarshalCode() string {
 func (m *Member) UnmarshalCode() string {
 	wasRemoved := m.HasUpgrade() && (m.IsCalc() || m.IsRemoved())
 	if (!wasRemoved && (m.IsCalc() || m.IsRemoved())) ||
+		m.IsNoCache() ||
 		(m.Container() == "Transaction" && m.GoName() == "Traces") {
 		return ""
 	}
