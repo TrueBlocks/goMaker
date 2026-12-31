@@ -7,6 +7,5 @@
     attributes = ""
     produced_by = "export"
     cache_type = "cacheable"
-    stale_before = "6.8.0:dencun"
-    cache_by = "statement"
+    cache_by = "holder,block"
     cache_as = "group"

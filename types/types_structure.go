@@ -137,8 +137,8 @@ func (s *Structure) NeedsAddress() bool {
 	return strings.Contains(s.CacheBy, "address")
 }
 
-func (s *Structure) NeedsStatement() bool {
-	return strings.Contains(s.CacheBy, "statement")
+func (s *Structure) NeedsHolder() bool {
+	return strings.Contains(s.CacheBy, "holder")
 }
 
 func (s *Structure) GroupName() string {
@@ -221,8 +221,8 @@ func (s *Structure) CacheIdStr() string {
 		return "fmt.Sprintf(\"%s-%s-%09d\", s.Holder.Hex()[2:], s.Address.Hex()[2:], s.BlockNumber)"
 	case "address,address,address,block":
 		return "fmt.Sprintf(\"%s-%s-%s-%09d\", s.Owner.Hex()[2:], s.Token.Hex()[2:], s.Spender.Hex()[2:], s.BlockNumber)"
-	case "statement":
-		return "fmt.Sprintf(\"%s-%s-%09d-%05d\", s.Holder.Hex()[2:], s.Asset.Hex()[2:], s.BlockNumber, s.TransactionIndex)"
+	case "holder,block":
+		return "fmt.Sprintf(\"%s-%09d\", s.Holder.Hex()[2:], s.BlockNumber)"
 	case "block":
 		return "fmt.Sprintf(\"%09d\", s.BlockNumber)"
 	case "tx":
