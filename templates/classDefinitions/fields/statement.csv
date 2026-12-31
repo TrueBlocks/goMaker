@@ -39,8 +39,9 @@ correctEndBalOut   , int256   ,           , omitempty     ,           ,       37
 selfDestructOut    , int256   ,           , omitempty     ,           ,       38, the value of the self-destructed value out if the accountedFor address was self-destructed
 gasOut             , int256   ,           , omitempty     ,           ,       39, if the transaction's original sender is the accountedFor address&#44; the amount of gas expended
 blobGasOut         , int256   ,           , omitempty     , >6.7.9:int256,    40, if the transaction's original sender is the accountedFor address&#44; the amount spent on blob gas (post Dencun)
-prevBal            , int256   ,           , calc          , 6.9.3:wei ,       41, the account balance for the given asset for the previous reconciliation
-begBalDiff         , int256   ,           , omitempty|calc,           ,       42, difference between expected beginning balance and balance at last reconciliation&#44; if non-zero&#44; the reconciliation failed
-endBalDiff         , int256   ,           , omitempty|calc,           ,       43, endBalCalc - endBal&#44; if non-zero&#44; the reconciliation failed
-endBalCalc         , int256   ,           , omitempty|calc,           ,       44, begBal + amountNet
-correctingReasons  , string   ,           , omitempty     ,           ,       45, for unreconciled transfers&#44; the reasons for the correcting entries&#44; if any
+nullTransfer       , int256   ,           , omitempty     , >6.9.5:int256,    41, the amount of a transfer the token announced that moved no balance (spam or a fake airdrop); not part of totalIn or totalOut
+prevBal            , int256   ,           , calc          , 6.9.3:wei ,       42, the account balance for the given asset for the previous reconciliation
+begBalDiff         , int256   ,           , omitempty|calc,           ,       43, difference between expected beginning balance and balance at last reconciliation&#44; if non-zero&#44; the reconciliation failed
+endBalDiff         , int256   ,           , omitempty|calc,           ,       44, endBalCalc - endBal&#44; if non-zero&#44; the reconciliation failed
+endBalCalc         , int256   ,           , omitempty|calc,           ,       45, begBal + amountNet
+correctingReasons  , string   ,           , omitempty     ,           ,       46, for unreconciled transfers&#44; the reasons for the correcting entries&#44; if any
