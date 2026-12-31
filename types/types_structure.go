@@ -213,6 +213,8 @@ func (s *Structure) CacheIdStr() string {
 		return "fmt.Sprintf(\"%s-%09d\", s.Address.Hex()[2:], s.BlockNumber)"
 	case "address,fourbyte,block":
 		return "fmt.Sprintf(\"%s-%s-%09d\", s.Address.Hex()[2:], s.Encoding[2:], s.BlockNumber)"
+	case "address,fourbyte,args,block":
+		return "fmt.Sprintf(\"%s-%s-%s-%09d\", s.Address.Hex()[2:], s.Encoding[2:], ArgsHash(s.EncodedArguments), s.BlockNumber)"
 	case "address,tx":
 		return "fmt.Sprintf(\"%s-%09d-%05d\", s.Address.Hex()[2:], s.BlockNumber, s.TransactionIndex)"
 	case "address,address,block":
