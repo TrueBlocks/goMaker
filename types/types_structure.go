@@ -196,8 +196,11 @@ func (s *Structure) ModelNotes() string {
 }
 
 func (s *Structure) CacheLoc() string {
-	if s.Class == "LightBlock" {
+	switch s.Class {
+	case "LightBlock":
 		return "Block"
+	case "Payouts":
+		return "Payout"
 	}
 	return s.Class
 }

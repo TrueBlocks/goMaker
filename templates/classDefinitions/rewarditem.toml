@@ -1,8 +1,8 @@
 [settings]
     class = "RewardItem"
-    contained_by = "block"
+    contained_by = "payouts"
     doc_group = "02-Chain Data"
-    doc_descr = "one reward paid in a block (base, nephew, fee or uncle), kept in the cached block"
+    doc_descr = "one reward paid in a block (base, nephew, fee or uncle), kept in the block's payouts"
     doc_route = "250-rewardItem"
     attributes = ""
     produced_by = "blocks"

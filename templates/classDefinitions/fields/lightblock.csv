@@ -24,5 +24,4 @@ excessBlobGas    ,gas          ,           ,omitempty  ,>6.7.9:gas,      12 ,the
 transactions     ,[]string     ,           ,           ,          ,       9 ,a possibly empty array of transaction hashes
 transactionsRoot ,hash         ,           ,removed    ,          ,         ,
 uncles           ,[]hash       ,           ,omitempty  ,          ,      13 ,a possibly empty array of uncle hashes
-withdrawals      ,[]Withdrawal ,           ,omitempty  ,          ,      14 ,a possibly empty array of withdrawals (post Shanghai)
-rewards          ,[]RewardItem ,           ,omitempty  ,>6.9.4:[]RewardItem ,      15 ,the rewards paid in this block (kept in the cache; not shown)
+withdrawals      ,[]Withdrawal ,           ,omitempty|nocache ,          ,      14 ,a possibly empty array of withdrawals (post Shanghai&#44; kept in the block's payouts)

@@ -1,0 +1,6 @@
+name        ,type         ,strDefault ,attributes ,docOrder ,description
+blockNumber ,blknum       ,           ,           ,       1 ,the number of the block
+hash        ,hash         ,           ,           ,       2 ,the hash of the block
+timestamp   ,timestamp    ,           ,           ,       3 ,the timestamp of the block
+withdrawals ,[]Withdrawal ,           ,omitempty  ,       4 ,the block's withdrawals (post Shanghai)
+rewards     ,[]RewardItem ,           ,omitempty  ,       5 ,the rewards paid by the block; empty until worked out

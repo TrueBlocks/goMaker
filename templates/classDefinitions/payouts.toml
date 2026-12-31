@@ -1,0 +1,10 @@
+[settings]
+    class = "Payouts"
+    doc_group = "02-Chain Data"
+    doc_descr = "the withdrawals and rewards paid by one block, cached apart from the block"
+    doc_route = "251-payouts"
+    attributes = ""
+    produced_by = "blocks"
+    contains = "withdrawal, rewardItem"
+    cache_type = "cacheable"
+    cache_by = "block"
